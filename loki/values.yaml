@@ -24,8 +24,8 @@ gateway:
     enabled: true
     existingSecret: loki-secret
 
-minio:
-  enabled: true
+#minio:
+#  enabled: true
 
 deploymentMode: SingleBinary
 
