@@ -24,13 +24,13 @@ gateway:
     enabled: true
     existingSecret: loki-secret
 
-#minio:
-#  enabled: true
-
 deploymentMode: SingleBinary
 
 singleBinary:
   replicas: 1
+  persistence:
+    enabled: true
+    size: 10Gi
 
 # Zero out replica counts of other deployment modes
 backend:
