@@ -150,3 +150,6 @@ gateway:
     basicAuth:
       enabled: true
       existingSecret: "mimir-secret"
+
+minio:
+  enabled: false
