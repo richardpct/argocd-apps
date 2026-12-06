@@ -77,6 +77,10 @@ global:
     openbao: {}
     workspaces: {}
 
+  gatewayApi:
+    enabled: false
+    configureCertmanager: false
+
   ## https://docs.gitlab.com/charts/charts/globals#configure-ingress-settings
   ingress:
     apiVersion: ""
