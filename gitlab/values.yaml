@@ -68,7 +68,7 @@ global:
     ssh:
     gitlab:
       name: gitlab.unixworld.io
-    minio: {}
+    #minio: {}
     registry: {}
     tls: {}
     smartcard: {}
@@ -245,10 +245,10 @@ global:
       # secretName:
 
   ## https://docs.gitlab.com/charts/charts/globals#configure-minio-settings
-  minio:
-    enabled: true
-    credentials: {}
-      # secret:
+  #minio:
+  #  enabled: true
+  #  credentials: {}
+  #    # secret:
 
   ## https://docs.gitlab.com/charts/charts/globals#configure-appconfig-settings
   ## Rails based portions of this chart share many settings
