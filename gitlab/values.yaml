@@ -68,7 +68,7 @@ global:
     ssh:
     gitlab:
       name: gitlab.unixworld.io
-    #minio: {}
+    minio: {}
     registry: {}
     tls: {}
     smartcard: {}
@@ -76,10 +76,6 @@ global:
     pages: {}
     openbao: {}
     workspaces: {}
-
-  gatewayApi:
-    enabled: false
-    configureCertmanager: false
 
   ## https://docs.gitlab.com/charts/charts/globals#configure-ingress-settings
   ingress:
@@ -245,10 +241,10 @@ global:
       # secretName:
 
   ## https://docs.gitlab.com/charts/charts/globals#configure-minio-settings
-  #minio:
-  #  enabled: true
-  #  credentials: {}
-  #    # secret:
+  minio:
+    enabled: true
+    credentials: {}
+      # secret:
 
   ## https://docs.gitlab.com/charts/charts/globals#configure-appconfig-settings
   ## Rails based portions of this chart share many settings
@@ -996,11 +992,11 @@ upgradeCheck:
   priorityClassName: ""
 
 ## Settings for the Let's Encrypt ACME Issuer
-certmanager-issuer:
-  # The email address to register certificates requested from Let's Encrypt.
-  # Required if using Let's Encrypt.
-  #email: email@example.com
-  install: false
+# certmanager-issuer:
+#   # The email address to register certificates requested from Let's Encrypt.
+#   # Required if using Let's Encrypt.
+#   email: email@example.com
+
 
 ## Installation of certmananger.
 ## This value replaces `certmanager.install` to allow certmanager schema validation to pass.
@@ -1447,6 +1443,17 @@ gitlab-runner:
       [[runners]]
         [runners.kubernetes]
         image = "ubuntu:22.04"
+        {{- if .Values.global.minio.enabled }}
+        [runners.cache]
+          Type = "s3"
+          Path = "gitlab-runner"
+          Shared = true
+          [runners.cache.s3]
+            ServerAddress = {{ include "gitlab-runner.cache-tpl.s3ServerAddress" . }}
+            BucketName = "runner-cache"
+            BucketLocation = "us-east-1"
+            Insecure = false
+        {{ end }}
   podAnnotations:
     gitlab.com/prometheus_scrape: "true"
     gitlab.com/prometheus_port: 9252
