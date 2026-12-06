@@ -14,11 +14,11 @@ mimir:
       storage:
         backend: s3
         s3:
-          endpoint: http://192.168.1.21:7480
+          endpoint: 192.168.1.21:7480
           region: us-east-1
           access_key_id: "${AWS_ACCESS_KEY_ID}"
           secret_access_key: "${AWS_SECRET_ACCESS_KEY}"
-          insecure: false
+          insecure: true
           bucket_lookup_type: path
           signature_version: v4
 
