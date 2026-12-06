@@ -1,5 +1,8 @@
 ---
 global:
+  env:
+    - name: AUTHENTIK_WEB__BASE_URL
+      value: "authentik.unixworld.io"
   envFrom:
     - secretRef:
         name: "authentik-secret"
